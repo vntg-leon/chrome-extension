@@ -1,0 +1,25 @@
+{
+  "name": "inkline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "단축키로 어느 웹 페이지에서나 펜·형광펜을 골라 밑줄을 긋는 Chrome MV3 확장",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "icons": "node scripts/make-icons.mjs",
+    "e2e": "node e2e/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

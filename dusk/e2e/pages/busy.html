@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>바쁜 페이지</title>
+<style>body { margin: 0; padding: 40px; background: #fff; color: #000; font: 16px system-ui, sans-serif; }</style>
+</head>
+<body>
+<p>무거운 사이트처럼 메인 스레드를 1초에 0.8초씩 잡는다. 팝업의 상태 요청 답이 늦게 온다.</p>
+<script>
+  setInterval(() => {
+    const t = performance.now();
+    while (performance.now() - t < 800);
+  }, 1000);
+</script>
+</body>
+</html>

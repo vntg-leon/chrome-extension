@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Inkline 펜·형광펜",
+  "short_name": "Inkline",
+  "description": "단축키 하나로 어느 웹 페이지에서나 펜·형광펜을 골라 밑줄을 긋습니다. 누른 탭에만 들어가며 모든 사이트 권한을 요구하지 않습니다.",
+  "version": "0.0.0",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Inkline 펜·형광펜 켜기/끄기",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "commands": {
+    "toggle-ink": {
+      "suggested_key": { "default": "Ctrl+Shift+X" },
+      "description": "펜·형광펜 켜기/끄기"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* 시스템이 다크 모드일 때만 (설정: 시스템 설정 따르기) */
+@media (prefers-color-scheme: dark) {
+  html:not([data-dusk]) {
+    background-color: #1a1b1e !important;
+    color-scheme: dark !important;
+  }
+  html:not([data-dusk]) body,
+  html:not([data-dusk]) body :not(iframe, img, video, canvas, svg, svg *) {
+    background-color: #1a1b1e !important;
+    border-color: #3a3c41 !important;
+    color: #e3e2de !important;
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Dusk E2E: 흰 배경 페이지</title>
+<link rel="stylesheet" href="same.css">
+<link rel="stylesheet" href="http://localhost:__CROSS_PORT__/cross.css">
+<style>@import url("imported.css");</style>
+<style>
+  :root {
+    --surface: #ffffff;
+    --ink: #1d1d1f;
+    --brand-rgb: 13, 110, 253;
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+  }
+  body { margin: 0; background: #fff; color: #111; font: 15px/1.5 system-ui, 'Malgun Gothic', sans-serif; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; }
+  main > * { padding: 12px; border: 1px solid #e3e3e3; border-radius: 8px; min-height: 40px; }
+  h1 { margin: 20px 20px 0; font-size: 20px; }
+  .var-card { background: var(--surface); color: var(--ink); }
+  .tuple { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+  .rgb-tuple { background: rgba(var(--brand-rgb), 0.08); }
+  .btn { background: #1a73e8; color: #fff; }
+  .shorthand-var { background: var(--surface) no-repeat; }
+  .gradient { background-image: linear-gradient(#fff, #f0f0f0); }
+  @media (min-width: 1px) { #media { background: #fff; color: #222; } }
+  @layer base { #layer { background: #fff; color: #000; } }
+  .nest { & .child { background: #fff; color: #000; } }
+  a { color: #0645ad; }
+</style>
+</head>
+<body>
+<h1>Dusk 동적 모드 검사 페이지</h1>
+<main>
+  <div id="same">같은 출처 &lt;link&gt;</div>
+  <div id="cross">교차 출처 &lt;link&gt; (background 가 대신 가져옴)</div>
+  <div id="cross-imported">교차 출처 CSS 안의 @import</div>
+  <div id="imported">&lt;style&gt; 안의 @import</div>
+  <div id="var" class="var-card">CSS 변수 <a href="#">링크</a></div>
+  <div id="tuple" class="tuple">shadcn 형식 hsl 채널 변수</div>
+  <div id="rgb-tuple" class="rgb-tuple">Bootstrap 형식 rgb 채널 변수</div>
+  <div id="btn" class="btn">파란 버튼</div>
+  <div id="shorthand" class="shorthand-var">var() 가 든 shorthand</div>
+  <div id="gradient" class="gradient">그라데이션</div>
+  <div id="media">@media 안</div>
+  <div id="layer">@layer 안</div>
+  <div class="nest"><div id="nested" class="child">CSS 중첩</div></div>
+  <div id="inline" style="background-color: #fff; color: #000">인라인 style</div>
+  <table id="legacy" bgcolor="#ffffff"><tr><td><font id="font" color="#000000">bgcolor / font color</font></td></tr></table>
+  <div><svg width="24" height="24"><path id="svgpath" fill="#000" d="M2 2h20v20H2z"/></svg> svg fill</div>
+  <div id="cssinjs">CSS-in-JS (insertRule)</div>
+  <x-card id="shadow"></x-card>
+  <x-adopted id="adopted"></x-adopted>
+  <iframe id="frame" src="frame.html" height="60"></iframe>
+  <div><img id="img" width="40" height="24" alt="빨간 사각형" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Crect width='40' height='24' fill='%23e53935'/%3E%3C/svg%3E"> 이미지</div>
+</main>
+<script>
+  // CSS-in-JS 라이브러리처럼 DOM 변경 없이 규칙만 넣는다
+  const s = document.createElement('style');
+  document.head.append(s);
+  setTimeout(() => s.sheet.insertRule('#cssinjs { background: #fff; color: #000 }'), 300);
+
+  customElements.define('x-card', class extends HTMLElement {
+    connectedCallback() {
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>.in { background: #fff; color: #000; padding: 4px }</style><div class="in">shadow DOM &lt;style&gt;</div>';
+    }
+  });
+  customElements.define('x-adopted', class extends HTMLElement {
+    connectedCallback() {
+      const root = this.attachShadow({ mode: 'open' });
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync('.in { background: #fff; color: #000; padding: 4px }');
+      root.adoptedStyleSheets = [sheet];
+      root.innerHTML = '<div class="in">adoptedStyleSheets</div>';
+    }
+  });
+</script>
+</body>
+</html>

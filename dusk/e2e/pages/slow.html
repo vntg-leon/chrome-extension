@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>느린 페이지</title>
+<style>body { margin: 0; background: #fff; color: #000; font: 16px system-ui, sans-serif; } .box { background: #fff; padding: 40px; }</style>
+</head>
+<body>
+<div class="box" id="box">본문은 먼저 그려지고, 아래 스크립트가 늦게 와서 DOMContentLoaded 가 늦어진다.</div>
+<script src="/slow.js?delay=2500"></script>
+<p>스크립트 뒤</p>
+</body>
+</html>

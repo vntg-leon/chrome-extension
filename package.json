@@ -1,0 +1,18 @@
+{
+  "name": "extension",
+  "private": true,
+  "description": "Chrome MV3 확장 모음: Dusk(다크 테마), Inkline(펜·형광펜 밑줄)",
+  "workspaces": [
+    "dusk",
+    "inkline"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "e2e": "npm run e2e --workspaces"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

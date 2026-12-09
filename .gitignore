@@ -1,0 +1,24 @@
+# build (확장 폴더마다: dusk/, inkline/)
+node_modules/
+dist/
+release/
+*/e2e/out/
+.e2e-chrome/
+
+# 확장 패키징·서명 (.pem 은 확장 ID 를 정하는 개인 키)
+*.crx
+*.pem
+*.zip
+
+# 비밀값·개인 설정
+.env
+.env.*
+.envrc
+
+# 로그·OS·편집기
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

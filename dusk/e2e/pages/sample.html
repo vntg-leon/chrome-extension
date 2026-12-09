@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>샘플 문서 사이트</title>
+<style>
+  :root { --brand: #2563eb; --muted: #6b7280; --line: #e5e7eb; --soft: #f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 system-ui, 'NanumGothic', 'Malgun Gothic', sans-serif; color: #1f2937; background: #fff; }
+  header { display: flex; align-items: center; gap: 24px; padding: 12px 28px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  header .logo { font-weight: 800; color: var(--brand); font-size: 18px; }
+  header nav a { color: #374151; text-decoration: none; margin-right: 16px; }
+  header input { margin-left: auto; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: var(--soft); width: 220px; }
+  .layout { display: grid; grid-template-columns: 200px 1fr; }
+  aside { padding: 20px 24px; background: var(--soft); border-right: 1px solid var(--line); min-height: 640px; }
+  aside a { display: block; color: #4b5563; padding: 4px 8px; border-radius: 6px; text-decoration: none; }
+  aside a.active { background: #e0e7ff; color: #3730a3; font-weight: 600; }
+  main { padding: 24px 32px; max-width: 860px; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #111827; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .alert { padding: 10px 14px; border-radius: 8px; margin: 12px 0; border: 1px solid; }
+  .alert.info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+  .alert.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: linear-gradient(#fff, #fafafa); }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: #dcfce7; color: #166534; margin-bottom: 6px; }
+  pre { background: #f6f8fa; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 13px; overflow: auto; }
+  code .k { color: #cf222e; } code .s { color: #0a3069; } code .c { color: #6e7781; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  th { background: #f9fafb; color: #374151; }
+  tr:nth-child(even) td { background: #fcfcfd; }
+  form { display: flex; gap: 8px; margin-top: 16px; }
+  form input { flex: 1; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+  .btn { padding: 8px 14px; border-radius: 6px; border: 0; background: var(--brand); color: #fff; font-weight: 600; }
+  .btn.secondary { background: #fff; color: #374151; border: 1px solid #d1d5db; }
+  a { color: var(--brand); }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">◆ Docs</span>
+  <nav><a href="#">가이드</a><a href="#">API</a><a href="#">블로그</a></nav>
+  <input placeholder="검색…">
+</header>
+<div class="layout">
+  <aside>
+    <a href="#">시작하기</a><a href="#" class="active">설치</a><a href="#">설정</a><a href="#">배포</a>
+  </aside>
+  <main>
+    <h1>설치</h1>
+    <p class="lead">패키지를 설치하고 첫 프로젝트를 만듭니다. <a href="#">요구 사항</a>을 먼저 확인하세요.</p>
+    <div class="alert info">Node 20 이상이 필요합니다.</div>
+    <div class="alert warn">베타 기능은 설정에서 켜야 합니다.</div>
+    <div class="cards">
+      <div class="card"><span class="badge">새 기능</span><h3>빠른 시작</h3><p>5분 안에 첫 화면을 띄웁니다.</p></div>
+      <div class="card"><h3>템플릿</h3><p>자주 쓰는 구성을 골라 시작합니다.</p></div>
+      <div class="card"><h3>예제</h3><p>실제 프로젝트 코드를 봅니다.</p></div>
+    </div>
+    <pre><code><span class="c"># 설치</span>
+<span class="k">npm</span> install <span class="s">"@acme/kit"</span></code></pre>
+    <table>
+      <tr><th>명령</th><th>설명</th><th>기본값</th></tr>
+      <tr><td><code>dev</code></td><td>개발 서버</td><td>5173</td></tr>
+      <tr><td><code>build</code></td><td>배포용 빌드</td><td>dist/</td></tr>
+      <tr><td><code>test</code></td><td>단위 테스트</td><td>—</td></tr>
+    </table>
+    <form onsubmit="return false"><input placeholder="이메일 주소"><button class="btn">구독</button><button class="btn secondary" type="button">취소</button></form>
+  </main>
+</div>
+</body>
+</html>
