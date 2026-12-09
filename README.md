@@ -19,7 +19,7 @@ npm run build              # 두 확장 모두
 npm run build -w dusk      # 하나만
 ```
 
-Chrome 에서 `chrome://extensions` → 개발자 모드 켜기 → **압축해제된 확장 프로그램을 로드합니다** → `dusk/dist/` 또는 `inkline/dist/` 선택.
+빌드한 뒤 [Chrome 에 올리기](#chrome-에-올리기) 를 따라 `dist/` 폴더를 올린다.
 
 개발 중에는 `npm run dev -w <폴더>` 로 watch 빌드를 띄우고, 코드를 바꾼 뒤 확장 카드의 새로고침을 누른다.
 
@@ -32,6 +32,25 @@ npm run e2e          # 빌드한 dist/ 를 Playwright Chromium 에 올려 확인
 ```
 
 `-w dusk` / `-w inkline` 을 붙이면 하나만 돈다. E2E 스크린샷은 `<폴더>/e2e/out/` 에 남는다.
+
+## Chrome 에 올리기
+
+zip 으로 묶지 않고 빌드된 폴더를 그대로 올린다.
+
+1. Chrome 주소창에 `chrome://extensions` 를 연다
+2. 오른쪽 위 **개발자 모드** 를 켠다
+3. 왼쪽 위 **압축해제된 확장 프로그램 로드** 를 누른다
+4. 폴더를 고른다. `manifest.json` 이 바로 들어 있는 `dist` 폴더를 골라야 한다
+
+   | 확장 | 고를 폴더 |
+   |---|---|
+   | Dusk | `dusk/dist` |
+   | Inkline | `inkline/dist` |
+
+   `dusk/` 나 저장소 루트를 고르면 매니페스트 파일이 없다는 오류가 나며 실패한다.
+5. 목록에 **Dusk 다크 모드**, **Inkline 펜·형광펜** 카드가 생기면 끝. 툴바 퍼즐 아이콘에서 고정해 두면 편하다
+
+코드를 바꿔 다시 빌드했으면 확장 카드의 새로고침(↻)을 누른다. 폴더를 다시 고를 필요는 없다. 단축키는 왼쪽 **단축키** 메뉴에서 바꿀 수 있다.
 
 ## 구조
 
